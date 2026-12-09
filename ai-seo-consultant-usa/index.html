@@ -176,18 +176,18 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
 <style data-fx="1">
 /* ---- Motion & hover enhancements (design unchanged) ---- */
 .btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(29,111,224,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(29,111,224,.15)}
 .btn:active{transform:translateY(0)}
 .nav a,.links a{transition:color .25s ease}
 .nav a,.links a{position:relative}
 .nav a::after,.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:#1D6FE0;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .nav a:hover::after,.links a:hover::after{transform:scaleX(1)}
 .card,.client-card,.job,.step,.stat{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.card:hover,.job:hover,.step:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(13,38,76,.13);border-color:#1D6FE0}
-.client-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(13,38,76,.12)}
+.card:hover,.job:hover,.step:hover{transform:translateY(-5px);box-shadow:none;border-color:#1D6FE0}
+.client-card:hover{transform:translateY(-4px);box-shadow:none}
 .stat:hover{transform:translateY(-4px)}
 .pill,.badge{transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
-.pill:hover,.badge:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,38,76,.12)}
+.pill:hover,.badge:hover{transform:translateY(-2px);box-shadow:none}
 .photo{transition:transform .4s ease,box-shadow .4s ease}
 .photo:hover{transform:scale(1.02)}
 .socials a{transition:transform .25s ease,background .25s ease,color .25s ease}
@@ -195,6 +195,7 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
 @keyframes fxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 .hero h1,.hero .sub,.hero p,.hero .badge,.hero .btns,.hero .photo{animation:fxUp .8s ease both}
 .hero .badge{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .sub,.hero p{animation-delay:.22s}.hero .btns{animation-delay:.32s}.hero .photo{animation-delay:.2s}
+.card,.client-card,.job,.step,.stat{box-shadow:none!important}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:translateY(0)}
 @media (prefers-reduced-motion: reduce){
