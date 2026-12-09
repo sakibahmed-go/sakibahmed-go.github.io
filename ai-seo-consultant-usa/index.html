@@ -173,5 +173,47 @@ footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;border
 </div></div></section>
 
 <footer><div class="wrap">© 2026 Sakib Ahmed - AI SEO Consultant in the USA | Local SEO · GEO · AEO | <a href="/">Back to Portfolio Home</a></div></footer>
+<style data-fx="1">
+/* ---- Motion & hover enhancements (design unchanged) ---- */
+.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(29,111,224,.28)}
+.btn:active{transform:translateY(0)}
+.nav a,.links a{transition:color .25s ease}
+.nav a,.links a{position:relative}
+.nav a::after,.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:#1D6FE0;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nav a:hover::after,.links a:hover::after{transform:scaleX(1)}
+.card,.client-card,.job,.step,.stat{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.card:hover,.job:hover,.step:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(13,38,76,.13);border-color:#1D6FE0}
+.client-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(13,38,76,.12)}
+.stat:hover{transform:translateY(-4px)}
+.pill,.badge{transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.pill:hover,.badge:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,38,76,.12)}
+.photo{transition:transform .4s ease,box-shadow .4s ease}
+.photo:hover{transform:scale(1.02)}
+.socials a{transition:transform .25s ease,background .25s ease,color .25s ease}
+.socials a:hover{transform:translateY(-2px)}
+@keyframes fxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero h1,.hero .sub,.hero p,.hero .badge,.hero .btns,.hero .photo{animation:fxUp .8s ease both}
+.hero .badge{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .sub,.hero p{animation-delay:.22s}.hero .btns{animation-delay:.32s}.hero .photo{animation-delay:.2s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .hero h1,.hero .sub,.hero p,.hero .badge,.hero .btns,.hero .photo{animation:none}
+ *{transition:none!important}
+}
+</style>
+<script data-fx="1">
+(function(){
+  var targets = document.querySelectorAll('section h2, .kicker, .sub, .card, .step, .stat, .job, .client-card, .answer, .two > div');
+  if(!('IntersectionObserver' in window)){ return; }
+  targets.forEach(function(el, i){ el.classList.add('rv'); el.style.transitionDelay = ((i % 4) * 60) + 'ms'; });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
 </body>
 </html>
